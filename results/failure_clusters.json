@@ -74,7 +74,7 @@
         "task_id": "dev-chunk-f227677edf"
       }
     ],
-    "hypothesis": "? dev-chunk-50ce085b3a v? dev-chunk-5a0b7d48d0, test c?ng khai ??t nh?ng evaluator b?o edge_empty. ?? y?u c?u t? ch?i danh s?ch r?ng, trong khi source ban ??u ch? chia l? b?ng l?t c?t v? kh?ng ki?m tra ??u v?o.",
+    "hypothesis": "Ở dev-chunk-50ce085b3a và dev-chunk-5a0b7d48d0, test công khai đạt nhưng evaluator báo edge_empty. Đề yêu cầu từ chối danh sách rỗng, trong khi source ban đầu chỉ chia lô bằng lát cắt và không kiểm tra đầu vào.",
     "key": "chunk:edge_empty",
     "split": "dev",
     "task_ids": [
