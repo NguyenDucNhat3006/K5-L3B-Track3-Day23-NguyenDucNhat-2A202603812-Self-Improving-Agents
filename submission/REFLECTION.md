@@ -1,4 +1,4 @@
-# Phản tư
+# Reflection
 
 1. Bạn thử 5 ứng viên rồi chọn bản có điểm val cao nhất. Khi đó val còn là bằng chứng độc lập đến mức nào? Cần đo thêm gì?
 
