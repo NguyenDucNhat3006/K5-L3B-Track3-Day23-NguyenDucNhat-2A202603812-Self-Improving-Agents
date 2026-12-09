@@ -1,0 +1,79 @@
+{
+  "candidates": [
+    {
+      "id": "batch",
+      "lesson": "Keep the final partial batch. Reject empty input or a nonpositive batch size.",
+      "target_family": "chunk",
+      "val": {
+        "config_hash": "80d06ab54570276a157d6c187a94ddfd0554de598bb58882befc3d7da89c3072",
+        "passed": 24,
+        "run_id": "stretch-val-61ec04428682400ca73146ec694e0d42",
+        "total": 40
+      }
+    },
+    {
+      "id": "order",
+      "lesson": "Keep the first occurrence in encounter order, even for list items. Drop the configured sentinel before reversing the output if requested.",
+      "target_family": "dedupe",
+      "val": {
+        "config_hash": "56e0f681634074b9b770a4ea75adbdd836a8e0b380042c6401688f4bc0e6dc72",
+        "passed": 24,
+        "run_id": "stretch-val-e531ae5936914e19abd90b611fc9b4dd",
+        "total": 40
+      }
+    },
+    {
+      "id": "rolling",
+      "lesson": "Reject an invalid window when it is nonpositive or longer than the input, including empty input.",
+      "target_family": "moving_average",
+      "val": {
+        "config_hash": "db2ac4b50d527a6e294e66b51ab55b895338c8906655487530d787290514930c",
+        "passed": 29,
+        "run_id": "stretch-val-9760d60efd5e4cc6a966d76420b9abe0",
+        "total": 40
+      }
+    },
+    {
+      "id": "boundaries",
+      "lesson": "Keep the final partial batch and reject a nonpositive size or empty input. For rolling means, reject an invalid window, including empty input or an oversized window.",
+      "target_family": "chunk, moving_average",
+      "val": {
+        "config_hash": "e2b02a92044f61f9c840a6107574ac6d71ce000274b1ba070232bf3d8b43a9fc",
+        "passed": 30,
+        "run_id": "stretch-val-b132e87b63624cc6ada747d65990f86b",
+        "total": 40
+      }
+    },
+    {
+      "id": "settings",
+      "lesson": "Preserve untouched defaults and ignore overrides to the configured read-only key. Keep explicit None when the option is enabled.",
+      "target_family": "merge_config",
+      "val": {
+        "config_hash": "175637be9f7168f0735f8355c49479ec25cc08f7f9e60834d78c6838a0e84f99",
+        "passed": 22,
+        "run_id": "stretch-val-5d51aa1588de4604b3e6cf13cc2709a0",
+        "total": 40
+      }
+    }
+  ],
+  "k": 5,
+  "mode": "mock",
+  "model": "qwen/qwen3-coder-30b-a3b-instruct",
+  "selected": "boundaries",
+  "selected_val_minus_val_b_pp": 0.0,
+  "selection_rule": "Highest val pass count; ties resolved by ascending candidate ID.",
+  "simulation": {
+    "candidates": 5,
+    "mean_best": 0.69013,
+    "seed": 2311,
+    "tasks": 40,
+    "trials": 5000,
+    "true_rate": 0.6
+  },
+  "val_b": {
+    "config_hash": "e2b02a92044f61f9c840a6107574ac6d71ce000274b1ba070232bf3d8b43a9fc",
+    "passed": 15,
+    "run_id": "stretch-val_b-d149b5a35d4e45b68c488010ea373375",
+    "total": 20
+  }
+}

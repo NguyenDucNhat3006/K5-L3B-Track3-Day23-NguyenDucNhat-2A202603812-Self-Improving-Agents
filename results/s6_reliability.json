@@ -1,0 +1,67 @@
+{
+  "alert_weeks": [
+    3,
+    4
+  ],
+  "config": "candidates/v1",
+  "limitation": "Mock is deterministic; the weekly series is illustrative.",
+  "pass_all_k": 0.575,
+  "pass_at_k": 0.575,
+  "runs": [
+    {
+      "config_hash": "4139d553461866297f041359eaff1a3f923aa4cacb76bfddbbe01b05f5edc31d",
+      "mode": "mock",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "passed": 23,
+      "run": 1,
+      "run_id": "stretch-val-c47eb592758648c48cb0683a91b15555",
+      "seed": 2311,
+      "total": 40
+    },
+    {
+      "config_hash": "4139d553461866297f041359eaff1a3f923aa4cacb76bfddbbe01b05f5edc31d",
+      "mode": "mock",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "passed": 23,
+      "run": 2,
+      "run_id": "stretch-val-e9c75f5077dc4accaa72261e5a5d398b",
+      "seed": 2311,
+      "total": 40
+    },
+    {
+      "config_hash": "4139d553461866297f041359eaff1a3f923aa4cacb76bfddbbe01b05f5edc31d",
+      "mode": "mock",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "passed": 23,
+      "run": 3,
+      "run_id": "stretch-val-3ca6e504aaa14663a8825512434dfd4a",
+      "seed": 2311,
+      "total": 40
+    }
+  ],
+  "simulated_weekly_series": [
+    {
+      "alert": false,
+      "rate": 0.94,
+      "week": 1
+    },
+    {
+      "alert": false,
+      "rate": 0.91,
+      "week": 2
+    },
+    {
+      "alert": true,
+      "rate": 0.84,
+      "week": 3
+    },
+    {
+      "alert": true,
+      "rate": 0.79,
+      "week": 4
+    }
+  ],
+  "split": "val",
+  "tasks": 40,
+  "weekly_alert_threshold": 0.85
+}

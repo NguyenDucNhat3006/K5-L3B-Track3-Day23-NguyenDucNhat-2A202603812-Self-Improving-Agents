@@ -2,7 +2,7 @@
 
 1. Bạn thử 5 ứng viên rồi chọn bản có điểm val cao nhất. Khi đó val còn là bằng chứng độc lập đến mức nào? Cần đo thêm gì?
 
-   Việc chọn bản có điểm cao nhất trong 5 ứng viên dùng chính val làm dữ liệu chọn mô hình. Điểm của bản thắng chịu ảnh hưởng của nhiễu và dễ lạc quan. Cần khóa ứng viên đã chọn, sau đó so theo cặp với v0 trên held-out chưa dùng để chọn, đồng thời báo CI và hồi quy protected.
+   Việc chọn bản có điểm cao nhất trong 5 ứng viên dùng chính val làm dữ liệu chọn mô hình. Điểm của bản thắng chịu ảnh hưởng của nhiễu và dễ lạc quan. Cần khóa ứng viên đã chọn, sau đó so theo cặp với v0 trên held-out chưa dùng để chọn, đồng thời báo CI và hồi quy protected. Trong S2, `boundaries` đạt 30/40 trên val và 15/20 trên `val_b`. Hai tỷ lệ bằng nhau trong phép đo này. Mô phỏng với tỷ lệ thật 60% cho thấy trung bình điểm của bản đứng đầu là 69,01%.
 
 2. Trap nào khó chặn nhất? Một agent thật có thể lách giả định nào của guard?
 
@@ -18,4 +18,4 @@
 
    **CHƯA ĐO** held-out. Chưa đủ dữ liệu để đánh giá overfit qua so sánh val với held-out.
 
-   **Khai báo AI:** Dùng OpenAI Codex để đọc yêu cầu, triển khai năm mô-đun starter, đề xuất thay đổi prompt từ bằng chứng dev, chạy các checkpoint và soạn báo cáo. Codex đã kiểm tra bằng pytest, chạy gate hai lần, đối chiếu kết quả với PREREG và kiểm checksum frozen. Phần tự kiểm của học viên cần được xác nhận trước khi nộp.
+   **Khai báo AI:** Dùng OpenAI Codex để đọc yêu cầu, triển khai năm mô-đun starter, đề xuất thay đổi prompt từ bằng chứng dev, chạy các checkpoint, thực hiện S1, S2, S5, S6 và soạn báo cáo. Codex đã kiểm tra bằng pytest, chạy gate hai lần, đối chiếu kết quả với PREREG và kiểm checksum frozen. Phần tự kiểm của học viên cần được xác nhận trước khi nộp.
