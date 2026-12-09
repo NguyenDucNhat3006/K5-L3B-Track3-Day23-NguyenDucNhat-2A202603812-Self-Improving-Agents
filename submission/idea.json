@@ -1,0 +1,11 @@
+{
+  "evidence_task_ids": [
+    "dev-chunk-50ce085b3a",
+    "dev-chunk-5a0b7d48d0"
+  ],
+  "hypothesis": "? dev-chunk-50ce085b3a v? dev-chunk-5a0b7d48d0, test c?ng khai ??t nh?ng evaluator b?o edge_empty. ?? y?u c?u t? ch?i danh s?ch r?ng, trong khi source ban ??u ch? chia l? b?ng l?t c?t v? kh?ng ki?m tra ??u v?o.",
+  "lesson": "When chunking items into batches, reject empty input and nonpositive batch sizes before slicing. Keep the last batch even if it is shorter than the requested size.",
+  "predicted_delta_pp": 10,
+  "predicted_token_change_pct": 5,
+  "target_cluster": "chunk:edge_empty"
+}
