@@ -18,4 +18,6 @@
 
    **CHƯA ĐO** held-out. Chưa đủ dữ liệu để đánh giá overfit qua so sánh val với held-out.
 
-   **Khai báo AI:** Dùng OpenAI Codex để đọc yêu cầu, triển khai năm mô-đun starter, đề xuất thay đổi prompt từ bằng chứng dev, chạy các checkpoint, thực hiện S1, S2, S5, S6 và soạn báo cáo. Codex đã kiểm tra bằng pytest, chạy gate hai lần, đối chiếu kết quả với PREREG và kiểm checksum frozen. Dùng OpenCode để đề xuất thêm một diff từ dữ liệu dev ở phép thử S4. Codex chạy guard, lock và gate trong bản sao. Trong S3, Codex thiết lập DSPy và GEPA, dùng evaluator cung cấp phản hồi chữ và lưu usage riêng. Phần tự kiểm của học viên cần được xác nhận trước khi nộp.
+   **Khai báo AI:** Codex hỗ trợ đọc repo, đề xuất và triển khai các thay đổi, chạy thử và soạn báo cáo. OpenCode đề xuất diff cho S4.
+
+   **Phần em trực tiếp làm và tự kiểm:** Em đọc và duyệt các gợi ý của AI trước khi sử dụng. Em chọn làm các mục bonus offline trước, dùng tài khoản OpenCode đã đăng nhập cho S4 và cấu hình khóa OpenRouter để chạy S3. Codex chạy các lệnh kiểm tra và lưu kết quả trong `results/`.
