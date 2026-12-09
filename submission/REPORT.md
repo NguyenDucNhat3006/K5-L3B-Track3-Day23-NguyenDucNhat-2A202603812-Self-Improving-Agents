@@ -53,7 +53,7 @@ Các phép đo S1, S2 và S6 chạy ở chế độ `mock` trong bản sao works
 | S1 · Memory có hạn dùng | TTL 7 ngày, lọc theo `family` và thời điểm đo. Drift tăng từ 1/6 lên 2/6 khi hết hạn. `drift-paginate-031bd33a6d` hết lỗi `edge_bounds`. | `results/s1_memory.json` |
 | S2 · Chọn ứng viên tốt nhất | Val của 5 ứng viên gồm `batch` 24/40, `order` 24/40, `rolling` 29/40, `boundaries` 30/40, `settings` 22/40. Chọn `boundaries` theo điểm val cao nhất, hòa thì lấy ID đứng trước. Bản chọn đạt 15/20 trên `val_b`, bằng tỷ lệ 75% trên val. Trong mô phỏng 5.000 lượt với tỷ lệ thật 60%, trung bình điểm cao nhất là 69,01%. | `results/s2_search.json` |
 | S3 · DSPy và GEPA | Chưa chạy. Cần quyền gọi OpenRouter. | — |
-| S4 · Claude Code | Chưa chạy. Claude Code có trên máy và cần đăng nhập. | — |
+| S4 · OpenCode | Thử công cụ thay thế. Guard đạt, v1 đạt 22/40, gate REJECT vì tăng ròng 2 bài và có 3 hồi quy. Điểm S4 cần giảng viên xác nhận. | `results/s4_opencode.md` |
 | S5 · Sandbox Docker | Docker và subprocess đều pass. `passed`, `timed_out` và `error` khớp nhau. | `results/s5_sandbox.json` |
 | S6 · Độ ổn định và drift | Ứng viên v1 đạt 23/40 ở cả ba lượt. Pass@3 và pass³ cùng 57,5%. Chuỗi mô phỏng 94% → 91% → 84% → 79% kích hoạt cảnh báo ở tuần 3 và 4 với ngưỡng 85%. | `results/s6_reliability.json` |
 
