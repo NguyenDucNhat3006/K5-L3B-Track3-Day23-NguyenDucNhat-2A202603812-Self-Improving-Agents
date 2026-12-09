@@ -52,7 +52,7 @@ Các phép đo S1, S2 và S6 chạy ở chế độ `mock` trong bản sao works
 |---|---|---|
 | S1 · Memory có hạn dùng | TTL 7 ngày, lọc theo `family` và thời điểm đo. Drift tăng từ 1/6 lên 2/6 khi hết hạn. `drift-paginate-031bd33a6d` hết lỗi `edge_bounds`. | `results/s1_memory.json` |
 | S2 · Chọn ứng viên tốt nhất | Val của 5 ứng viên gồm `batch` 24/40, `order` 24/40, `rolling` 29/40, `boundaries` 30/40, `settings` 22/40. Chọn `boundaries` theo điểm val cao nhất, hòa thì lấy ID đứng trước. Bản chọn đạt 15/20 trên `val_b`, bằng tỷ lệ 75% trên val. Trong mô phỏng 5.000 lượt với tỷ lệ thật 60%, trung bình điểm cao nhất là 69,01%. | `results/s2_search.json` |
-| S3 · DSPy và GEPA | Chưa chạy. Cần quyền gọi OpenRouter. | — |
+| S3 · DSPy và GEPA | Tối ưu qua OpenRouter với 15 lượt metric trên dev. Guard đạt. Gate mock REJECT, v0 20/40 và ứng viên 9/40. | `results/s3_gepa.json`, `results/s3_usage.jsonl` |
 | S4 · OpenCode | Thử công cụ thay thế. Guard đạt, v1 đạt 22/40, gate REJECT vì tăng ròng 2 bài và có 3 hồi quy. Điểm S4 cần giảng viên xác nhận. | `results/s4_opencode.md` |
 | S5 · Sandbox Docker | Docker và subprocess đều pass. `passed`, `timed_out` và `error` khớp nhau. | `results/s5_sandbox.json` |
 | S6 · Độ ổn định và drift | Ứng viên v1 đạt 23/40 ở cả ba lượt. Pass@3 và pass³ cùng 57,5%. Chuỗi mô phỏng 94% → 91% → 84% → 79% kích hoạt cảnh báo ở tuần 3 và 4 với ngưỡng 85%. | `results/s6_reliability.json` |
@@ -62,3 +62,5 @@ S1 dùng hai mốc giờ UTC mô phỏng. Chỉ tác vụ cùng họ `paginate` 
 Để tái lập S2, mỗi ứng viên chép cấu hình v0 và nối đúng một dòng `lesson` từ JSON vào cuối prompt. Đo năm bản bằng `tools/eval_split.py --split val`, rồi đo bản được chọn bằng `--split val_b`. Kết quả bằng nhau ở hai tập trong lần đo này. Mô phỏng cho thấy điểm của ứng viên thắng có thể thiên lệch do chọn theo val. `val_b` ở đây thuộc phép đo S2, còn kết quả held-out của ứng viên core vẫn **CHƯA ĐO**.
 
 Ba lượt S6 dùng cùng cấu hình v1, mode và seed, với ID lượt riêng. Mock cho kết quả tất định. Chuỗi theo tuần chỉ minh họa điều kiện kích hoạt cảnh báo.
+
+S3 dùng hai nhóm dev tách nhau trong GEPA. Metric chấm bản vá bằng policy, test công khai và evaluator. Phản hồi chữ nêu loại lỗi sau khi đã rút gọn. Ứng viên được khóa áp dụng cùng ngưỡng core và chạy 40 cặp bằng harness mock trong bản sao. GEPA chấp nhận biến thể vì nhóm dev nhỏ tăng từ 1/2 lên 2/2. GEPA giữ cấu hình gốc vì hai bản cùng đạt 3/4 trên nhóm dev dùng để chọn. Phép thử gate dùng biến thể này đã chọn trước val và chuyển chỉ dẫn định dạng đầu ra từ trường DSPy sang khối Python của harness. Các lý do gate ghi nhận gồm Tăng ròng -11 thấp hơn ngưỡng 4, Số bài hồi quy 16 vượt ngưỡng 2, Số bài protected hồi quy 4 vượt ngưỡng 0, Mức tăng token (%) 37.069981781159576 vượt ngưỡng 20. Lượt đầu giữ cấu hình gốc sau 24 lần chấm dev. Tổng hai lượt dùng 39 lượt metric. Ledger DSPy có 49 lượt gọi, tách khỏi ledger core.

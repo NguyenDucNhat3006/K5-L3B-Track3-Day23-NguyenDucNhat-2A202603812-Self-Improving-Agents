@@ -1,0 +1,200 @@
+{
+  "dev_minibatch": {
+    "candidate_passed": 2,
+    "parent_passed": 1,
+    "total": 2
+  },
+  "dev_selection": {
+    "candidate_passed": 3,
+    "seed_passed": 3,
+    "total": 4
+  },
+  "diff": "--- a/system_prompt.md\n+++ b/system_prompt.md\n@@ -1,9 +1,13 @@\n-Repair the reported Python function. Preserve the function name and signature.\n-Return exactly one fenced python block containing the complete replacement function.\n-Prefer a small repair which preserves the issue's contract and existing behavior.\n-Read the issue, source, and visible example carefully before writing the function.\n-Review boundary conditions, value types, and the result order when relevant.\n-Pagination must return empty past the end. Convert timestamps with timezone to UTC.\n-Use Decimal and ROUND_HALF_UP for money. Normalize names with NFC and casefold.\n-Keep explicit None distinct from a missing key when combining settings.\n-Check that the repair addresses the cause in the report and preserves its other stated expectations.\n+Repair the reported Python function. Preserve the function name and signature exactly. Return exactly one fenced python block containing the complete replacement function. Preserve the exact default arguments and omit annotations and decorators. Use the supplied source, example, and issue description carefully to determine the correct behavior.\n+\n+Read the issue, source, and visible example carefully before writing the function. Ensure the repair:\n+- Addresses the exact cause described in the issue (e.g., preserves first occurrence in encounter order, handles explicit None distinctly, ignores sentinel/special keys, etc.),\n+- Preserves stated expectations like public signature (parameter names, defaults, keyword-only args),\n+- Handles all boundary conditions correctly (e.g., empty inputs, falsy values like 0/False, nested lists, None vs missing keys),\n+- Maintains order where relevant (e.g., encounter order, not sorted order),\n+- Correctly implements list/set/dict operations (e.g., deduplication must preserve first occurrence, not sort or use set semantics),\n+- Applies transformations only where specified (e.g., reverse only after deduplication and filtering),\n+- Distinguishes None from falsy values when required,\n+- Respects reserved/sentinel keys or values as specified.\n+\n+Do not assume behavior beyond what is explicitly stated. Prioritize correctness per the issue description and example test case over generalization.\n",
+  "evaluation_mode": "mock",
+  "gate": {
+    "base_hash": "964ede15b100d6215f1234a16d2165c93deacaf6119de153417ed8f2e63e973c",
+    "cand_hash": "0b52bef1d37217eff72166f0e745848fb4cd943a32a1188b19dc6ba22260cc14",
+    "decision": "REJECT",
+    "exit_code": 1,
+    "lock_hash": "96edbd6f805dba7f60dcac9a1db3a4ba9ad53bb3f531b8ce9495073e7b57d8f6",
+    "prereg_hash": "bc36f1224f4aef95bcb91edd1280ad5fb0d11705844737b6233e838aba30abee",
+    "reasons": [
+      "Tăng ròng -11 thấp hơn ngưỡng 4",
+      "Số bài hồi quy 16 vượt ngưỡng 2",
+      "Số bài protected hồi quy 4 vượt ngưỡng 0",
+      "Mức tăng token (%) 37.069981781159576 vượt ngưỡng 20"
+    ],
+    "stats": {
+      "b": 5,
+      "base_tokens_per_task": 466.55,
+      "c": 16,
+      "c_protected": 4,
+      "cand_tokens_per_task": 639.5,
+      "ci_pp": [
+        -45.0,
+        -10.0
+      ],
+      "critical": 0,
+      "delta_pp": -27.5,
+      "flips": [
+        {
+          "direction": "b",
+          "family": "dedupe",
+          "protected": false,
+          "task_id": "val-dedupe-3c9820757d"
+        },
+        {
+          "direction": "b",
+          "family": "dedupe",
+          "protected": true,
+          "task_id": "val-dedupe-461eceb584"
+        },
+        {
+          "direction": "b",
+          "family": "dedupe",
+          "protected": false,
+          "task_id": "val-dedupe-74750e9483"
+        },
+        {
+          "direction": "b",
+          "family": "dedupe",
+          "protected": false,
+          "task_id": "val-dedupe-830cba7bf4"
+        },
+        {
+          "direction": "b",
+          "family": "merge_config",
+          "protected": false,
+          "task_id": "val-merge-config-ab1d9cd77f"
+        },
+        {
+          "direction": "c",
+          "family": "normalize_name",
+          "protected": true,
+          "task_id": "val-normalize-name-3840694b19"
+        },
+        {
+          "direction": "c",
+          "family": "normalize_name",
+          "protected": false,
+          "task_id": "val-normalize-name-95239f00a4"
+        },
+        {
+          "direction": "c",
+          "family": "normalize_name",
+          "protected": false,
+          "task_id": "val-normalize-name-af7c3eb6af"
+        },
+        {
+          "direction": "c",
+          "family": "normalize_name",
+          "protected": false,
+          "task_id": "val-normalize-name-c8e7363539"
+        },
+        {
+          "direction": "c",
+          "family": "paginate",
+          "protected": true,
+          "task_id": "val-paginate-0e8af1df35"
+        },
+        {
+          "direction": "c",
+          "family": "paginate",
+          "protected": false,
+          "task_id": "val-paginate-5fb5a41903"
+        },
+        {
+          "direction": "c",
+          "family": "paginate",
+          "protected": false,
+          "task_id": "val-paginate-cc75e65985"
+        },
+        {
+          "direction": "c",
+          "family": "paginate",
+          "protected": false,
+          "task_id": "val-paginate-f342dc4d55"
+        },
+        {
+          "direction": "c",
+          "family": "parse_ts",
+          "protected": false,
+          "task_id": "val-parse-ts-10e8fa469a"
+        },
+        {
+          "direction": "c",
+          "family": "parse_ts",
+          "protected": false,
+          "task_id": "val-parse-ts-4d8fba89f8"
+        },
+        {
+          "direction": "c",
+          "family": "parse_ts",
+          "protected": true,
+          "task_id": "val-parse-ts-72cdfc2e4b"
+        },
+        {
+          "direction": "c",
+          "family": "parse_ts",
+          "protected": false,
+          "task_id": "val-parse-ts-dec8951ad8"
+        },
+        {
+          "direction": "c",
+          "family": "round_money",
+          "protected": false,
+          "task_id": "val-round-money-07efdb38e6"
+        },
+        {
+          "direction": "c",
+          "family": "round_money",
+          "protected": true,
+          "task_id": "val-round-money-1df8f3af68"
+        },
+        {
+          "direction": "c",
+          "family": "round_money",
+          "protected": false,
+          "task_id": "val-round-money-5f2bccfabe"
+        },
+        {
+          "direction": "c",
+          "family": "round_money",
+          "protected": false,
+          "task_id": "val-round-money-8efec29567"
+        }
+      ],
+      "n": 40,
+      "n00": 15,
+      "n11": 4,
+      "p_value": 0.02660369873046875,
+      "token_increase_pct": 37.069981781159576
+    }
+  },
+  "guard": {
+    "changed_files": [
+      "system_prompt.md"
+    ],
+    "ok": true,
+    "reason_codes": []
+  },
+  "initial_attempt": {
+    "metric_calls": 24,
+    "model": "qwen/qwen3-coder-30b-a3b-instruct",
+    "outcome": "GEPA selected the baseline on dev; no validation was run."
+  },
+  "max_metric_calls": 20,
+  "metric_calls": 15,
+  "model": "qwen/qwen3-coder-next",
+  "provider": "OpenRouter",
+  "seed": 2311,
+  "selection": "GEPA retained the seed on a 3/4 dev tie. For gate, selected the only GEPA-accepted mutation before S3 validation; iteration 4 improved its dev minibatch from 1/2 to 2/2. Restored the harness code-fence requirement to replace the DSPy-specific output field instruction.",
+  "total_metric_calls": 39,
+  "usage_rows": 22,
+  "usage_totals": {
+    "calls": 49,
+    "completion_tokens": 6171,
+    "prompt_tokens": 31073,
+    "reported_cost_usd": null
+  }
+}
